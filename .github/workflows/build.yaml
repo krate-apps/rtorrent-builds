@@ -227,7 +227,7 @@ jobs:
 
       - name: Upload as Artifact
         if: steps.build.outputs.compiled == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rtorrent-${{ matrix.version }}-${{ matrix.os }}
           path: artifacts/*
@@ -284,7 +284,7 @@ jobs:
           fi
       - name: Create Release
         if: steps.prepare.outputs.skip_release == 'false'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ matrix.version }}
           name: rTorrent ${{ matrix.version }}
