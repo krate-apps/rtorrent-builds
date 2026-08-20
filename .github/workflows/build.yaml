@@ -106,7 +106,7 @@ jobs:
       - name: Checkout tools repository
         uses: actions/checkout@v6
         with:
-          repository: krate-binaries/tools
+          repository: krate-apps/tools
           path: tools
 
       - name: Update APT
@@ -161,8 +161,8 @@ jobs:
           os="$distro-$codename"
 
           declare -A packages=(
-            ["xmlrpc-c"]="libxmlrpc-c3_${{ matrix.xmlrpc_c_version }}-1_amd64.deb|krate-binaries/xmlrpc-c-builds|${{ matrix.xmlrpc_c_version }}"
-            ["libudns"]="libudns_${{ matrix.libudns_version }}-ipv6-ON-1build1_amd64.deb|krate-binaries/libudns-builds|${{ matrix.libudns_version }}"
+            ["xmlrpc-c"]="libxmlrpc-c3_${{ matrix.xmlrpc_c_version }}-1_amd64.deb|krate-apps/xmlrpc-c-builds|${{ matrix.xmlrpc_c_version }}"
+            ["libudns"]="libudns_${{ matrix.libudns_version }}-ipv6-ON-1build1_amd64.deb|krate-apps/libudns-builds|${{ matrix.libudns_version }}"
             ["dumptorrent"]="dumptorrent_${{ matrix.dumptorrent_version }}-ubuntu-latest_amd64.deb|tomcdj71/dumptorrent|${{ matrix.dumptorrent_version }}"
             ["mktorrent"]="mktorrent_${{ matrix.mktorrent_version }}_openssl-ON_pthreads-ON-ubuntu-noble_amd64.deb|tomcdj71/mktorrent|${{ matrix.mktorrent_version }}"
           )
@@ -247,7 +247,7 @@ jobs:
       - name: Checkout tools repository
         uses: actions/checkout@v6
         with:
-          repository: krate-binaries/tools
+          repository: krate-apps/tools
           path: tools
 
       - name: Download artifacts for this version
