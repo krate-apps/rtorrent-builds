@@ -13,7 +13,7 @@ on:
         options:
           - "all"
           - "0.15.7"
-          - "0.16.11"
+          - "0.16.23"
 
 jobs:
   setup-matrix:
@@ -239,7 +239,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        version: ["0.15.7", "0.16.11"]
+        version: ["0.15.7", "0.16.23"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7

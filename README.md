@@ -11,7 +11,7 @@ Workflow `.github/workflows/build.yaml` runs **only** on **`workflow_dispatch`**
 - Builds via GitHub Actions (manual trigger)
 - Debian packages that install rTorrent in `/opt/Krate/vendor/rtorrent_${VERSION}`
 - CI uses a **single reference image** (see `matrix.py`); **one published package per** rTorrent **version**, intended for recent **Debian and Ubuntu** on **amd64**
-- Version matrix: pinned upstream **tags only** — **`0.15.7`** and **`0.16.11`** (see `matrix.py`)
+- Version matrix: pinned upstream **tags only** — **`0.15.7`** and **`0.16.23`** (see `matrix.py`)
 - XMLRPC and TinyXML2 support
 - Automated metadata generation
 - Package signing and verification
@@ -23,7 +23,13 @@ The CI matrix builds **tagged releases only**; it does not multiply distribution
 | Version (upstream tag) | Notes    |
 | ---------------------- | -------- |
 | 0.15.7                 | TinyXML2 |
-| 0.16.11                | TinyXML2 |
+| 0.16.23                | TinyXML2 (current 0.16.x slot) |
+
+### Archived slots
+
+| Version  | Status |
+| -------- | ------ |
+| 0.16.11  | **Archived** — still downloadable from older GitHub Releases if present, but **not** built by CI anymore and **not** recommended. Prefer **0.16.23** (includes the SCGI `m_trusted` reuse fix from 0.16.12+). Catalog default follows the newest published release. |
 
 For local experiments against moving upstream branches, you can still set **`LT_GIT_REF`** and **`RT_GIT_REF`** before `build.sh` (defaults follow the tagged checkout used in CI).
 
