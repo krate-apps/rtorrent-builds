@@ -92,6 +92,7 @@ jobs:
       DEBIAN_FRONTEND: noninteractive
       COMMITTER_NAME: ${{ secrets.COMMITTER_NAME }}
       COMMITTER_EMAIL: ${{ secrets.COMMITTER_EMAIL }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
       - name: Setup variables
@@ -145,12 +146,16 @@ jobs:
             local filename="$2"
             local repo="$3"
             local tag="v${version}"
-            local assets_url=$(curl -s "https://api.github.com/repos/${repo}/releases/tags/${tag}" | jq -r '.assets_url')
+            local curl_auth=()
+            if [ -n "${GH_TOKEN:-}" ]; then
+              curl_auth=(-H "Authorization: Bearer ${GH_TOKEN}")
+            fi
+            local assets_url=$(curl -s "${curl_auth[@]}" "https://api.github.com/repos/${repo}/releases/tags/${tag}" | jq -r '.assets_url')
             if [ -z "$assets_url" ] || [ "$assets_url" = "null" ]; then
               echo "Release not found for $repo $tag"
               return 1
             fi
-            local download_url=$(curl -s "$assets_url" | jq -r ".[] | select(.name == \"${filename}\") | .browser_download_url")
+            local download_url=$(curl -s "${curl_auth[@]}" "$assets_url" | jq -r ".[] | select(.name == \"${filename}\") | .browser_download_url")
             if [ -z "$download_url" ] || [ "$download_url" = "null" ]; then
               echo "Asset not found: $filename in $repo $tag"
               return 1
