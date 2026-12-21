@@ -248,11 +248,11 @@ jobs:
 
   release:
     name: Create Releases
-    needs: build
+    needs: [setup-matrix, build]
     runs-on: ubuntu-latest
     strategy:
-      matrix:
-        version: ["0.15.7", "0.16.23", "0.16.24", "0.16.25", "0.16.26", "0.16.27", "0.16.28", "0.16.29", "0.16.30", "0.16.31"]
+      fail-fast: false
+      matrix: ${{ fromJson(needs.setup-matrix.outputs.matrix) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -271,7 +271,7 @@ jobs:
       - name: Prepare release assets
         id: prepare
         run: |
-          mkdir -p release_assets
+          mkdir -p downloaded_artifacts release_assets
           find downloaded_artifacts -type f \
             \( -name "krate-rtorrent*${{ matrix.version }}*.deb" -o \
               -name "krate-rtorrent*${{ matrix.version }}*.json" \) \
